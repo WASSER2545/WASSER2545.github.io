@@ -5,6 +5,7 @@ date: 2026-07-30
 description: A modest proposal for databases that replace evidence with consensus, correctness with confidence, and data with user satisfaction.
 tags: [databases, LLMs, AI-systems, satire]
 categories: essays
+math: true
 ---
 
 *Minority Report* imagines a world in which three precognitive humans lie suspended in a pool, foreseeing crimes before they happen. The police then arrest people who have not yet committed anything. When I first saw the film, I thought the premise was remarkably bold. An entire system of justice was built on visions that could not be independently verified: no evidence, no trial, only the assumption that the prophets were usually right.

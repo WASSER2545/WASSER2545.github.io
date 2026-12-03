@@ -6,9 +6,11 @@
   --global-bg-color: #{$white-color};
   --global-code-bg-color: #{$code-bg-color-light};
   --global-text-color: #{$black-color};
-  --global-text-color-light: rgba(0, 50, 98, 0.55);
-  --global-theme-color: #003262;
-  --global-hover-color: #003262;
+  // Same teal hue as the dark theme's accent, darkened for contrast on white
+  // (about 6:1); the secondary gray stays above 4.5:1 for small text.
+  --global-text-color-light: #5f6b76;
+  --global-theme-color: #0b6a85;
+  --global-hover-color: #0b6a85;
   --global-hover-text-color: #{$white-color};
   --global-footer-bg-color: #{$grey-color-dark};
   --global-footer-text-color: #{$grey-color-light};

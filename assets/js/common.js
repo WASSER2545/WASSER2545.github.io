@@ -8,6 +8,13 @@ $(document).ready(function() {
     $(this).closest(".pub-item").find(".bibtex.hidden").toggleClass('open');
     $(this).closest(".pub-item").find(".abstract.hidden.open").toggleClass('open');
   });
+  // let keyboard users open the panels too
+  $('a.abstract, a.bibtex').on('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      $(this).click();
+    }
+  });
   $('a').removeClass('waves-effect waves-light');
 
   // bootstrap-toc

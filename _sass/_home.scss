@@ -215,7 +215,8 @@
   a span { color: inherit; }
 }
 
-.home .news {
+// News and recent writing, on the homepage and the /news/ page.
+.news {
   .table-responsive {
     max-height: none !important;
   }
@@ -323,5 +324,5 @@
   .research-highlights { grid-template-columns: 1fr; }
   .home-section { margin: 2rem 0; }
   .home-section-heading h2 { font-size: 1.45rem; }
-  .home .news th { width: 95px; }
+  .news th { width: 95px; }
 }
