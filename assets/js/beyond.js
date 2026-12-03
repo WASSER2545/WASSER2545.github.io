@@ -1,18 +1,21 @@
-// Beyond Research: shelf/timeline views, an artist filter, and a liner-notes
-// panel for each record. Without JavaScript the covers simply link out.
+// Beyond Research scenes: each collection can be shown as a shelf or a
+// timeline and filtered, and every item opens a notes panel. Without
+// JavaScript the covers simply link out.
 {
-  const room = document.querySelector('.listening-room');
+  const scene = document.querySelector('.beyond-scene');
 
-  if (room) {
-    const shelf = room.querySelector('.record-shelf');
-    const timeline = room.querySelector('.record-timeline');
-    const controls = room.querySelector('.record-controls');
-    const count = room.querySelector('.record-count');
+  if (scene) {
+    // ---- Collections: views and filter ----
+    scene.querySelectorAll('.collection').forEach(collection => {
+      const shelf = collection.querySelector('.collection-shelf');
+      const timeline = collection.querySelector('.collection-timeline');
+      const controls = collection.querySelector('.collection-controls');
+      const count = collection.querySelector('.collection-count');
+      if (!shelf || !timeline || !controls) return;
 
-    // ---- Views and artist filter ----
-    if (shelf && timeline && controls) {
-      const total = shelf.querySelectorAll('.record').length;
-      let artist = 'all';
+      const unit = collection.dataset.unit || 'items';
+      const total = shelf.querySelectorAll('.collection-item').length;
+      let group = 'all';
       let view = 'shelf';
 
       const press = (attribute, value) => {
@@ -21,9 +24,9 @@
         });
       };
 
-      const matches = item => {
-        const record = item.querySelector('.record');
-        return artist === 'all' || (record && record.dataset.artistKey === artist);
+      const matches = entry => {
+        const item = entry.querySelector('.collection-item');
+        return group === 'all' || (item && item.dataset.group === group);
       };
 
       const render = () => {
@@ -31,30 +34,30 @@
         timeline.hidden = view !== 'timeline';
 
         let shown = 0;
-        shelf.querySelectorAll(':scope > li').forEach(item => {
-          item.hidden = !matches(item);
-          if (!item.hidden) shown += 1;
+        shelf.querySelectorAll(':scope > li').forEach(entry => {
+          entry.hidden = !matches(entry);
+          if (!entry.hidden) shown += 1;
         });
 
         timeline.querySelectorAll('.timeline-year').forEach(year => {
           let visible = 0;
-          year.querySelectorAll('li').forEach(item => {
-            item.hidden = !matches(item);
-            if (!item.hidden) visible += 1;
+          year.querySelectorAll('li').forEach(entry => {
+            entry.hidden = !matches(entry);
+            if (!entry.hidden) visible += 1;
           });
           // Years with nothing to show shrink to a tick on the axis.
           year.classList.toggle('is-quiet', visible === 0);
         });
 
-        if (count) count.textContent = artist === 'all' ? `${total} albums` : `${shown} of ${total} albums`;
+        if (count) count.textContent = group === 'all' ? `${total} ${unit}` : `${shown} of ${total} ${unit}`;
       };
 
       controls.addEventListener('click', event => {
         const button = event.target.closest('button');
         if (!button) return;
-        if (button.dataset.artist) {
-          artist = button.dataset.artist;
-          press('data-artist', artist);
+        if (button.dataset.group) {
+          group = button.dataset.group;
+          press('data-group', group);
         }
         if (button.dataset.view) {
           view = button.dataset.view;
@@ -65,102 +68,137 @@
 
       controls.hidden = false;
       render();
-    }
+    });
 
-    // ---- Liner notes ----
-    const dialog = room.querySelector('.liner-notes');
+    // ---- Notes panel ----
+    const dialog = scene.querySelector('.scene-notes');
 
     if (dialog && typeof dialog.showModal === 'function') {
       const find = selector => dialog.querySelector(selector);
-      const cover = find('.liner-cover img');
-      const title = find('#liner-title');
-      const artistLine = find('.liner-artist');
-      const note = find('.liner-note');
-      const track = find('.liner-track');
-      const trackName = find('.liner-track strong');
-      const play = find('.liner-play');
-      const apple = find('.liner-apple');
-      const more = find('.liner-more');
-      const player = find('.liner-player');
-      const position = find('.liner-position');
-      const previous = find('.liner-prev');
-      const next = find('.liner-next');
+      const cover = find('.notes-cover img');
+      const title = find('#notes-title');
+      const byline = find('.notes-by');
+      const note = find('.notes-text');
+      const pick = find('.notes-pick');
+      const pickName = find('.notes-pick strong');
+      const play = find('.notes-play');
+      const source = find('.notes-source');
+      const more = find('.notes-more');
+      const player = find('.notes-player');
+      const position = find('.notes-position');
+      const previous = find('.notes-prev');
+      const next = find('.notes-next');
+      const panelName = find('.scene-eyebrow').textContent.trim().toLowerCase();
       let current = null;
 
-      const records = Array.from(room.querySelectorAll('.record[data-title]'));
-      records.forEach(record => {
-        record.setAttribute('aria-haspopup', 'dialog');
-        record.setAttribute('aria-label', `${record.dataset.title} by ${record.dataset.artist}: liner notes`);
-        const icon = record.querySelector('.record-open');
+      // Links the panel can play in the page, by host. To add a service, give
+      // its name and how to turn a link into an embeddable one.
+      const players = {
+        'music.apple.com': {
+          name: 'Apple Music',
+          embed: url => {
+            url.hostname = 'embed.music.apple.com';
+            url.searchParams.set('theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+            return url.href;
+          },
+        },
+      };
+
+      const playerFor = href => {
+        if (!href) return null;
+        let url;
+        try {
+          url = new URL(href);
+        } catch (error) {
+          return null;
+        }
+        const service = players[url.hostname];
+        return service ? { name: service.name, embed: () => service.embed(url) } : null;
+      };
+
+      const outbound = (link, text) => {
+        link.textContent = `${text} `;
+        const arrow = document.createElement('span');
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '↗';
+        link.append(arrow);
+        link.setAttribute('aria-label', `${text} (opens in a new tab)`);
+      };
+
+      const items = Array.from(scene.querySelectorAll('.collection-item[data-title]'));
+      items.forEach(item => {
+        item.setAttribute('aria-haspopup', 'dialog');
+        item.setAttribute('aria-label', `${item.dataset.title} by ${item.dataset.by}: ${panelName}`);
+        const icon = item.querySelector('.item-open');
         if (icon) icon.textContent = '+';
       });
 
-      // Records the reader can currently see, in page order.
-      const visibleRecords = () => records.filter(record => record.offsetParent !== null);
+      // Items the reader can currently see, in page order.
+      const visibleItems = () => items.filter(item => item.offsetParent !== null);
 
       const clearPlayer = () => {
         player.textContent = '';
         player.hidden = true;
       };
 
-      const show = record => {
-        const data = record.dataset;
-        current = record;
+      const show = item => {
+        const data = item.dataset;
+        current = item;
 
         cover.src = data.cover;
         title.textContent = data.title;
-        artistLine.textContent = `${data.artist} · ${data.year}`;
+        byline.textContent = `${data.by} · ${data.year}`;
 
         note.textContent = data.note || '';
         note.hidden = !data.note;
-        trackName.textContent = data.track || '';
-        track.hidden = !data.track;
+        pickName.textContent = data.pick || '';
+        pick.hidden = !data.pick;
 
         clearPlayer();
-        play.hidden = !data.appleMusic;
-        apple.hidden = !data.appleMusic;
-        if (data.appleMusic) apple.href = data.appleMusic;
+        const service = playerFor(data.play);
+        play.hidden = !service;
+        source.hidden = !service;
+        if (service) {
+          source.href = data.play;
+          outbound(source, `Open in ${service.name}`);
+        }
 
         more.hidden = !data.moreUrl;
         if (data.moreUrl) {
-          const label = data.moreLabel || 'More about this record';
           more.href = data.moreUrl;
-          more.textContent = `${label} ↗`;
-          more.setAttribute('aria-label', `${label} (opens in a new tab)`);
+          outbound(more, data.moreLabel || 'More about this');
         }
 
-        const list = visibleRecords();
-        position.textContent = `${list.indexOf(record) + 1} / ${list.length}`;
+        const list = visibleItems();
+        position.textContent = `${list.indexOf(item) + 1} / ${list.length}`;
         previous.disabled = list.length < 2;
         next.disabled = list.length < 2;
       };
 
       const step = delta => {
-        const list = visibleRecords();
+        const list = visibleItems();
         if (!current || list.length < 2) return;
         const index = list.indexOf(current);
         show(list[(index + delta + list.length) % list.length]);
       };
 
-      room.addEventListener('click', event => {
-        const record = event.target.closest('.record[data-title]');
-        if (!record || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      scene.addEventListener('click', event => {
+        const item = event.target.closest('.collection-item[data-title]');
+        if (!item || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        show(record);
+        show(item);
         dialog.showModal();
-        document.documentElement.classList.add('liner-open');
+        document.documentElement.classList.add('notes-open');
       });
 
-      // The Apple Music player loads only when asked for.
+      // The player loads only when asked for.
       play.addEventListener('click', () => {
-        if (!current || !current.dataset.appleMusic) return;
-        const source = new URL(current.dataset.appleMusic);
-        source.hostname = 'embed.music.apple.com';
-        source.searchParams.set('theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+        const service = current && playerFor(current.dataset.play);
+        if (!service) return;
 
         const frame = document.createElement('iframe');
-        frame.src = source.href;
-        frame.title = `${current.dataset.title} on Apple Music`;
+        frame.src = service.embed();
+        frame.title = `${current.dataset.title} on ${service.name}`;
         frame.allow = 'autoplay *; encrypted-media *; clipboard-write';
         frame.setAttribute('sandbox', 'allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation');
 
@@ -170,11 +208,11 @@
         play.hidden = true;
       });
 
-      find('.liner-close').addEventListener('click', () => dialog.close());
+      find('.notes-close').addEventListener('click', () => dialog.close());
       previous.addEventListener('click', () => step(-1));
       next.addEventListener('click', () => step(1));
 
-      // Click on the backdrop closes; arrow keys move between records.
+      // Click on the backdrop closes; arrow keys move between items.
       dialog.addEventListener('click', event => {
         if (event.target !== dialog) return;
         const box = dialog.getBoundingClientRect();
@@ -194,7 +232,7 @@
 
       dialog.addEventListener('close', () => {
         clearPlayer();
-        document.documentElement.classList.remove('liner-open');
+        document.documentElement.classList.remove('notes-open');
         if (current && current.offsetParent !== null) current.focus({ preventScroll: true });
       });
     }

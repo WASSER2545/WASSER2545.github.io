@@ -1,0 +1,55 @@
+---
+layout: default
+---
+{%- comment -%}
+  A Beyond Research scene: hero, divider, the page's own sections, a closing
+  note, and the notes panel that its items open. The page's front matter sets
+  the words and pictures (see _pages/beyond.md); colors and cover shape are
+  set per scene in _sass/_beyond.scss.
+{%- endcomment -%}
+<article class="beyond-scene" data-scene="{{ page.scene }}">
+  <header class="scene-hero">
+    <div class="scene-intro">
+      <p class="scene-eyebrow">Beyond Research / {{ page.scene_title }}</p>
+      <h1>{{ page.headline }}</h1>
+      {%- if page.lead %}
+      <p class="scene-lead">{{ page.lead }}</p>
+      {%- endif %}
+      {%- if page.summary %}
+      <p class="scene-summary">{{ page.summary }}</p>
+      {%- endif %}
+      {%- if page.jumps %}
+      <nav class="scene-jumps" aria-label="{{ page.jumps.label }}">
+        {%- for jump in page.jumps.links %}
+        <a href="#{{ jump.target }}"><span>{{ jump.kicker }}</span> {{ jump.title }} <span aria-hidden="true">↘</span></a>
+        {%- endfor %}
+      </nav>
+      {%- endif %}
+    </div>
+    {%- if page.art %}
+    <figure class="scene-art">
+      <img src="{{ page.art.src | relative_url }}" alt="{{ page.art.alt | escape }}" width="{{ page.art.width }}" height="{{ page.art.height }}">
+      {%- if page.art.caption %}
+      <figcaption>{{ page.art.caption }}</figcaption>
+      {%- endif %}
+    </figure>
+    {%- endif %}
+  </header>
+  {%- if page.divider %}
+
+  <div class="scene-divider"><span>{{ page.divider.text }}</span><span aria-hidden="true">{{ page.divider.mark }}</span></div>
+  {%- endif %}
+
+  {{ content }}
+  {%- if page.closing %}
+
+  <footer class="scene-closing">
+    <p>{{ page.closing.text }}</p>
+    <a href="{{ page.closing.url }}">{{ page.closing.link }} <span aria-hidden="true">↗</span></a>
+  </footer>
+  {%- endif %}
+
+  {% include beyond/notes.html %}
+</article>
+
+<script defer src="{{ '/assets/js/beyond.js' | relative_url }}"></script>

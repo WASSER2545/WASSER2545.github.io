@@ -1,0 +1,40 @@
+{%- comment -%}
+  One cover from a scene's collection. Without JavaScript it links out;
+  beyond.js reads the data-* attributes to open the notes panel instead.
+
+  Usage: {% include beyond/item.html item=item %}
+    compact=true     smaller, for the timeline
+    cover_only=true  just the cover, with its details shown beside it
+    group=by         the item field the collection filters by
+
+  Cover folder and size come from the page's `covers`; the default link text
+  for an extra link comes from its `labels.more`.
+{%- endcomment -%}
+{%- assign it = include.item -%}
+{%- assign it_cover = it.cover | prepend: page.covers.path | relative_url -%}
+
+{%- comment -%} The in-page player takes `play`, or `url` when that is an Apple Music link. {%- endcomment -%}
+{%- assign it_play = it.play -%}
+{%- if it_play == nil and it.url contains 'music.apple.com' -%}
+  {%- assign it_play = it.url -%}
+{%- endif -%}
+
+{%- comment -%} An extra link: `more`, or `url` when the player uses another link. {%- endcomment -%}
+{%- assign it_more = it.more -%}
+{%- assign it_more_label = it.more_label | default: page.labels.more -%}
+{%- if it_more == nil and it.url != it_play -%}
+  {%- assign it_more = it.url -%}
+{%- endif -%}
+<a class="collection-item{% if include.compact %} item-compact{% endif %}" href="{{ it.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ it.title | escape }} by {{ it.by | escape }} (opens in a new tab)" data-title="{{ it.title | escape }}" data-by="{{ it.by | escape }}"{% if include.group %} data-group="{{ it[include.group] | slugify }}"{% endif %} data-year="{{ it.year }}" data-cover="{{ it_cover }}" data-play="{{ it_play }}" data-more-url="{{ it_more }}"{% if it_more %} data-more-label="{{ it_more_label | escape }}"{% endif %}{% if it.note %} data-note="{{ it.note | escape }}"{% endif %}{% if it.pick %} data-pick="{{ it.pick | escape }}"{% endif %}>
+  <div class="item-cover">
+    <img src="{{ it_cover }}" alt="" width="{{ page.covers.width }}" height="{{ page.covers.height }}" loading="lazy" decoding="async">
+    <span class="item-open" aria-hidden="true">↗</span>
+  </div>
+  {%- if include.compact %}
+  <span class="item-title">{{ it.title }}</span>
+  <span class="item-by">{{ it.by }}</span>
+  {%- elsif include.cover_only != true %}
+  <span class="item-byline">{{ it.by }} <span>{{ it.year }}</span></span>
+  <span class="item-title">{{ it.title }}</span>
+  {%- endif %}
+</a>

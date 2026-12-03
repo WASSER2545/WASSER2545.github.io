@@ -1,0 +1,85 @@
+# The music scene on /beyond/ (_pages/beyond.md). Each list below feeds one
+# part of the page; album artwork is sourced from the linked Apple Music or
+# official artist page, and kept in assets/img/beyond/albums/.
+#
+# Every item has:
+#   title, by, year   shown under the cover and in the liner-notes panel
+#   cover             image file name
+#   url               where the cover links when JavaScript is off
+# Optional:
+#   note              a sentence or two about the record
+#   pick              the track to start with
+#   play              an Apple Music link for the in-page player, when `url` points elsewhere
+#   more, more_label  one more link and its text (default "Official album page")
+
+progressive_rock:
+  - title: Close to the Edge
+    by: "Yes"
+    year: 1972
+    cover: close-to-the-edge.jpg
+    url: https://music.apple.com/us/album/close-to-the-edge/1049014094
+  - title: The Dark Side of the Moon
+    by: Pink Floyd
+    year: 1973
+    cover: the-dark-side-of-the-moon.jpg
+    url: https://www.pinkfloyd.com/albums/the-dark-side-of-the-moon/
+    play: https://music.apple.com/us/album/the-dark-side-of-the-moon/1065973699
+  - title: Wish You Were Here
+    by: Pink Floyd
+    year: 1975
+    cover: wish-you-were-here.jpg
+    url: https://music.apple.com/us/album/wish-you-were-here/1065973975
+  - title: The Wall
+    by: Pink Floyd
+    year: 1979
+    cover: the-wall.jpg
+    url: https://music.apple.com/us/album/the-wall/1065975633
+  - title: In the Court of the Crimson King
+    by: King Crimson
+    year: 1969
+    cover: in-the-court-of-the-crimson-king.jpg
+    url: https://music.apple.com/us/album/in-the-court-of-the-crimson-king-expanded-edition/918534711
+  - title: Lizard
+    by: King Crimson
+    year: 1970
+    cover: lizard.jpg
+    url: https://music.apple.com/us/album/lizard-expanded-edition/978456275
+  - title: Islands
+    by: King Crimson
+    year: 1971
+    cover: islands.jpg
+    url: https://music.apple.com/us/album/islands-expanded-edition/978453417
+  - title: Red
+    by: King Crimson
+    year: 1974
+    cover: red.jpg
+    url: https://music.apple.com/us/album/red-expanded-edition/918614446
+  - title: Discipline
+    by: King Crimson
+    year: 1981
+    cover: discipline.jpg
+    url: https://music.apple.com/us/album/discipline-expanded-edition/1090440045
+  - title: Mirage
+    by: Camel
+    year: 1974
+    cover: mirage.jpg
+    url: https://music.apple.com/us/album/mirage-remastered/1443266362
+  - title: The Snow Goose
+    by: Camel
+    year: 1975
+    cover: the-snow-goose.jpg
+    url: https://music.apple.com/us/album/the-snow-goose-expanded-edition/1408870777
+  - title: Selling England by the Pound
+    by: Genesis
+    year: 1973
+    cover: selling-england-by-the-pound.jpg
+    url: https://music.apple.com/us/album/selling-england-by-the-pound-2007-stereo-mix/294810249
+
+jazz_fusion:
+  - title: Romantic Warrior
+    by: Return to Forever
+    year: 1976
+    cover: romantic-warrior.jpg
+    url: https://music.apple.com/us/album/romantic-warrior/168375057
+    more: https://chickcorea.com/bio/1972-78/
+    more_label: Explore the band

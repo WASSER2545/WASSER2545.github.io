@@ -1,0 +1,62 @@
+{%- comment -%}
+  A collection of covers that can be shown as a shelf or as a timeline by
+  year, with an optional filter. beyond.js wires up the controls.
+
+  Usage: {% include beyond/collection.html items=site.data.beyond.music.progressive_rock
+           heading="On my record shelf" filter="by" credit="Album artwork © …" %}
+    filter   the item field to filter by; leave it out for no filter
+    credit   a small line under the collection
+
+  Words such as the unit ("albums") come from the page's `labels`.
+{%- endcomment -%}
+{%- assign items = include.items -%}
+{%- assign labels = page.labels -%}
+{%- assign item_years = items | map: 'year' | sort -%}
+{%- assign first_year = item_years | first -%}
+{%- assign last_year = item_years | last -%}
+{%- assign filter_name = include.filter -%}
+{%- if filter_name == 'by' -%}{%- assign filter_name = labels.by -%}{%- endif -%}
+<div class="collection" data-unit="{{ labels.unit }}">
+  <div class="collection-heading">
+    <h3>{{ include.heading }}</h3>
+    <span class="collection-count">{{ items | size }} {{ labels.unit }}</span>
+  </div>
+  <div class="collection-controls" hidden>
+    {%- if include.filter %}
+    {%- assign groups = items | map: include.filter | uniq %}
+    <div class="collection-filter" role="group" aria-label="Filter {{ labels.unit }} by {{ filter_name }}">
+      <button type="button" data-group="all" aria-pressed="true">All</button>
+      {%- for group in groups %}
+      <button type="button" data-group="{{ group | slugify }}" aria-pressed="false">{{ group }}</button>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    <div class="collection-views" role="group" aria-label="Arrange {{ labels.unit }}">
+      <button type="button" data-view="shelf" aria-pressed="true">Shelf</button>
+      <button type="button" data-view="timeline" aria-pressed="false">Timeline</button>
+    </div>
+  </div>
+  <ul class="collection-shelf">
+    {%- for item in items %}
+    <li>{% include beyond/item.html item=item group=include.filter %}</li>
+    {%- endfor %}
+  </ul>
+  <ol class="collection-timeline" aria-label="{{ labels.unit | capitalize }} by year, {{ first_year }} to {{ last_year }}" hidden>
+    {%- for year in (first_year..last_year) %}
+    {%- assign year_items = items | where: 'year', year %}
+    <li class="timeline-year{% if year_items.size == 0 %} is-empty{% endif %}">
+      <span class="timeline-label">{{ year }}</span>
+      {%- if year_items.size > 0 %}
+      <ul>
+        {%- for item in year_items %}
+        <li>{% include beyond/item.html item=item group=include.filter compact=true %}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+  {%- if include.credit %}
+  <p class="collection-credit">{{ include.credit }}</p>
+  {%- endif %}
+</div>

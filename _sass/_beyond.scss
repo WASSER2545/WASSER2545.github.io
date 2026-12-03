@@ -1,27 +1,57 @@
-.listening-room {
-  --music-ink: #243c37;
-  --music-muted: #65736c;
-  --music-paper: #f5f1e8;
-  --music-line: #d5d8ce;
-  --music-accent: #96613b;
-  --music-fusion: #32685f;
-  color: var(--music-ink);
+// Beyond Research scenes (_layouts/beyond-scene.html). Everything below is
+// shared; a scene's own colors and cover shape come first.
+
+// ---- Scene palettes and cover shape ----
+// A scene starts from the site's colors and square covers. To give one its
+// own, add a block for .beyond-scene[data-scene='<name>'] and a dark-theme
+// version, e.g. a film scene with posters: --cover-ratio: 2 / 3.
+.beyond-scene {
+  --scene-ink: var(--global-text-color);
+  --scene-muted: var(--global-text-color-light);
+  --scene-paper: var(--global-code-bg-color);
+  --scene-line: var(--global-divider-color);
+  --scene-accent: var(--global-theme-color);
+  --scene-accent-2: var(--global-theme-color);
+  --cover-ratio: 1;
+}
+
+.beyond-scene[data-scene='music'] {
+  --scene-ink: #243c37;
+  --scene-muted: #65736c;
+  --scene-paper: #f5f1e8;
+  --scene-line: #d5d8ce;
+  --scene-accent: #96613b;
+  --scene-accent-2: #32685f;
+}
+
+html[data-theme='dark'] .beyond-scene[data-scene='music'] {
+  --scene-ink: #e9e6dc;
+  --scene-muted: #aeb8af;
+  --scene-paper: #292f2b;
+  --scene-line: #454e46;
+  --scene-accent: #d9aa78;
+  --scene-accent-2: #8bbeb0;
+}
+
+// ---- Shell: hero, divider, sections, closing note ----
+.beyond-scene {
+  color: var(--scene-ink);
   padding-bottom: 2rem;
 
   h1, h2, h3, p, span { color: inherit; }
 
   a {
-    color: var(--music-ink);
+    color: var(--scene-ink);
     text-underline-offset: 4px;
   }
 
   a:focus-visible {
-    outline: 2px solid var(--music-accent);
+    outline: 2px solid var(--scene-accent);
     outline-offset: 5px;
   }
 }
 
-.listening-hero {
+.scene-hero {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   align-items: center;
@@ -29,8 +59,8 @@
   padding: 1rem 0 3rem;
 }
 
-.listening-room .listening-eyebrow {
-  color: var(--music-muted);
+.beyond-scene .scene-eyebrow {
+  color: var(--scene-muted);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.13em;
@@ -38,7 +68,7 @@
   margin-bottom: 1.25rem;
 }
 
-.listening-intro {
+.scene-intro {
   h1 {
     font-size: clamp(2.5rem, 4.2vw, 3.3rem);
     font-weight: 400;
@@ -47,22 +77,22 @@
     margin: 0 0 1.7rem;
   }
 
-  .listening-lead {
+  .scene-lead {
     font-size: 1.05rem;
     line-height: 1.7;
     max-width: 28rem;
     margin-bottom: 0.8rem;
   }
 
-  .listening-description {
-    color: var(--music-muted);
+  .scene-summary {
+    color: var(--scene-muted);
     font-size: 0.9rem;
     line-height: 1.8;
     max-width: 27rem;
   }
 }
 
-.listening-sides {
+.scene-jumps {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -78,7 +108,7 @@
   }
 
   a > span:first-child {
-    color: var(--music-accent);
+    color: var(--scene-accent);
     font-family: monospace;
     font-size: 0.72rem;
     font-weight: 400;
@@ -86,11 +116,11 @@
   }
 }
 
-.listening-art {
+.scene-art {
   margin: 0;
   min-width: 0;
   max-width: 100%;
-  background: var(--music-paper);
+  background: var(--scene-paper);
   border-radius: 2px;
   padding-bottom: 1.25rem;
 
@@ -102,7 +132,7 @@
   }
 
   figcaption {
-    color: var(--music-muted);
+    color: var(--scene-muted);
     font-family: Georgia, serif;
     font-size: 0.85rem;
     font-style: italic;
@@ -110,29 +140,29 @@
   }
 }
 
-.listening-divider {
+.scene-divider {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  border-top: 1px solid var(--music-line);
-  border-bottom: 1px solid var(--music-line);
+  border-top: 1px solid var(--scene-line);
+  border-bottom: 1px solid var(--scene-line);
   padding: 0.9rem 0;
-  color: var(--music-muted);
+  color: var(--scene-muted);
   font-family: monospace;
   font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.music-side {
+.scene-section {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
   gap: 3rem;
   padding: 3.2rem 0;
-  border-bottom: 1px solid var(--music-line);
+  border-bottom: 1px solid var(--scene-line);
   scroll-margin-top: 85px;
 
-  .music-side-label {
+  .scene-section-label {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -143,17 +173,17 @@
       justify-content: center;
       width: 76px;
       height: 76px;
-      background: var(--music-paper);
-      border: 1px solid var(--music-line);
+      background: var(--scene-paper);
+      border: 1px solid var(--scene-line);
       border-radius: 50%;
-      color: var(--music-accent);
+      color: var(--scene-accent);
       font-family: Georgia, serif;
       font-size: 2rem;
       margin-bottom: 1rem;
     }
 
     p {
-      color: var(--music-muted);
+      color: var(--scene-muted);
       font-size: 0.75rem;
       line-height: 1.6;
       margin: 0;
@@ -161,8 +191,8 @@
   }
 }
 
-.music-side-content {
-  .listening-eyebrow { margin-bottom: 0.6rem; }
+.scene-section-content {
+  .scene-eyebrow { margin-bottom: 0.6rem; }
 
   h2 {
     font-size: 2rem;
@@ -171,14 +201,14 @@
     margin-bottom: 1rem;
   }
 
-  .music-side-intro {
+  .scene-section-intro {
     font-family: Georgia, serif;
     font-size: 1.3rem;
     margin-bottom: 0.7rem;
   }
 
-  .music-side-description {
-    color: var(--music-muted);
+  .scene-section-description {
+    color: var(--scene-muted);
     font-size: 0.95rem;
     line-height: 1.8;
     max-width: 40rem;
@@ -186,11 +216,12 @@
   }
 }
 
-.fusion-side .music-side-label > span { color: var(--music-fusion); }
+.scene-section.is-alt .scene-section-label > span { color: var(--scene-accent-2); }
 
-.record-collection { grid-column: 1 / -1; }
+// ---- Collections: covers on a shelf or a timeline ----
+.collection { grid-column: 1 / -1; }
 
-.record-shelf-heading {
+.collection-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -205,12 +236,12 @@
   }
 
   > span {
-    color: var(--music-muted);
+    color: var(--scene-muted);
     font-size: 0.72rem;
   }
 }
 
-.record-shelf {
+.collection-shelf {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2.25rem 1.5rem;
@@ -219,23 +250,23 @@
   list-style: none;
 }
 
-.record {
+.collection-item {
   display: block;
   height: 100%;
 
   &:hover { text-decoration: none; }
-  &:hover .record-title { text-decoration: underline; }
-  &:hover .record-cover, &:focus-visible .record-cover {
+  &:hover .item-title { text-decoration: underline; }
+  &:hover .item-cover, &:focus-visible .item-cover {
     transform: translateY(-4px);
     box-shadow: 0 9px 18px rgba(20, 30, 24, 0.14);
   }
 
-  .record-artist {
+  .item-byline {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 0.4rem;
-    color: var(--music-muted);
+    color: var(--scene-muted);
     font-size: 0.72rem;
     line-height: 1.5;
     margin: 0.85rem 0 0.3rem;
@@ -243,7 +274,7 @@
     > span { font-family: monospace; font-size: 0.65rem; }
   }
 
-  .record-title {
+  .item-title {
     display: block;
     font-size: 0.95rem;
     font-weight: 500;
@@ -251,10 +282,10 @@
   }
 }
 
-.record-cover {
+.item-cover {
   position: relative;
-  aspect-ratio: 1;
-  background: var(--music-paper);
+  aspect-ratio: var(--cover-ratio);
+  background: var(--scene-paper);
   box-shadow: 0 2px 7px rgba(20, 30, 24, 0.1);
   transition: transform 180ms ease, box-shadow 180ms ease;
 
@@ -265,7 +296,7 @@
     object-fit: contain;
   }
 
-  .record-open {
+  .item-open {
     position: absolute;
     right: 0.5rem;
     bottom: 0.5rem;
@@ -281,21 +312,22 @@
   }
 }
 
-.listening-room .record-credit {
+.beyond-scene .collection-credit {
   margin: 1.75rem 0 0;
-  color: var(--music-muted);
+  color: var(--scene-muted);
   font-size: 0.65rem;
   line-height: 1.6;
 }
 
-.fusion-favorite {
+// ---- Feature: one item shown large ----
+.scene-feature {
   display: grid;
   grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
   align-items: center;
   gap: 2rem;
   margin-top: 2rem;
 
-  > .record { height: auto; }
+  > .collection-item { height: auto; }
 
   h3 {
     font-family: Georgia, serif;
@@ -305,13 +337,13 @@
     margin-bottom: 0.6rem;
   }
 
-  .fusion-artist {
-    color: var(--music-muted);
+  .feature-by {
+    color: var(--scene-muted);
     font-size: 0.9rem;
     margin-bottom: 1.25rem;
   }
 
-  .fusion-details > a {
+  .feature-details > a {
     display: block;
     width: fit-content;
     margin-top: 0.6rem;
@@ -319,7 +351,7 @@
   }
 }
 
-.listening-note {
+.scene-closing {
   padding: 2.5rem 0 0;
   text-align: center;
 
@@ -332,8 +364,8 @@
   a { font-size: 0.85rem; }
 }
 
-// ---- Shelf controls: artist filter and shelf/timeline views ----
-.record-controls {
+// ---- Collection controls: filter and shelf/timeline views ----
+.collection-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -342,37 +374,37 @@
   margin: -0.5rem 0 1.75rem;
 }
 
-.record-filter, .record-view {
+.collection-filter, .collection-views {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
 }
 
-.record-controls button {
+.collection-controls button {
   padding: 0.28rem 0.75rem;
-  border: 1px solid var(--music-line);
+  border: 1px solid var(--scene-line);
   border-radius: 999px;
   background: transparent;
-  color: var(--music-muted);
+  color: var(--scene-muted);
   font-size: 0.75rem;
   line-height: 1.5;
   cursor: pointer;
 
-  &:hover { color: var(--music-ink); border-color: var(--music-muted); }
+  &:hover { color: var(--scene-ink); border-color: var(--scene-muted); }
 
   &:focus-visible {
-    outline: 2px solid var(--music-accent);
+    outline: 2px solid var(--scene-accent);
     outline-offset: 2px;
   }
 
   &[aria-pressed="true"] {
-    background: var(--music-ink);
-    border-color: var(--music-ink);
-    color: var(--music-paper);
+    background: var(--scene-ink);
+    border-color: var(--scene-ink);
+    color: var(--scene-paper);
   }
 }
 
-.record-view button {
+.collection-views button {
   font-family: monospace;
   font-size: 0.68rem;
   letter-spacing: 0.06em;
@@ -380,7 +412,7 @@
 }
 
 // ---- Timeline: one column per year, empty years kept as ticks ----
-.record-timeline {
+.collection-timeline {
   display: flex;
   margin: 0;
   padding: 0.25rem 0 1rem;
@@ -402,8 +434,8 @@
     display: block;
     margin: 0 -0.9rem 1.1rem 0;
     padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--music-line);
-    color: var(--music-muted);
+    border-bottom: 1px solid var(--scene-line);
+    color: var(--scene-muted);
     font-family: monospace;
     font-size: 0.7rem;
     line-height: 1.2;
@@ -416,12 +448,12 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--music-accent);
+      background: var(--scene-accent);
     }
   }
 
   &.is-empty .timeline-label, &.is-quiet .timeline-label { opacity: 0.55; }
-  &.is-empty .timeline-label::after, &.is-quiet .timeline-label::after { background: var(--music-line); }
+  &.is-empty .timeline-label::after, &.is-quiet .timeline-label::after { background: var(--scene-line); }
 
   ul {
     display: grid;
@@ -432,21 +464,21 @@
   }
 }
 
-.record-compact {
-  .record-title {
+.item-compact {
+  .item-title {
     margin-top: 0.6rem;
     font-size: 0.78rem;
     line-height: 1.35;
   }
 
-  .record-artist-name {
+  .item-by {
     display: block;
     margin-top: 0.15rem;
-    color: var(--music-muted);
+    color: var(--scene-muted);
     font-size: 0.66rem;
   }
 
-  .record-cover .record-open {
+  .item-cover .item-open {
     right: 0.35rem;
     bottom: 0.35rem;
     width: 1.3rem;
@@ -455,24 +487,24 @@
   }
 }
 
-// ---- Liner notes panel ----
-html.liner-open { overflow: hidden; }
+// ---- Notes panel ----
+html.notes-open { overflow: hidden; }
 
-.liner-notes {
+.scene-notes {
   width: calc(100vw - 2rem);
   max-width: 760px;
   max-height: calc(100vh - 2rem);
   padding: 0;
-  border: 1px solid var(--music-line);
+  border: 1px solid var(--scene-line);
   border-radius: 8px;
   background: var(--global-bg-color);
-  color: var(--music-ink);
+  color: var(--scene-ink);
   box-shadow: 0 24px 60px rgba(10, 14, 12, 0.35);
 
   &::backdrop { background: rgba(12, 16, 14, 0.62); }
 }
 
-.liner-notes-inner {
+.notes-inner {
   position: relative;
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
@@ -480,7 +512,7 @@ html.liner-open { overflow: hidden; }
   padding: 1.75rem;
 }
 
-.liner-close {
+.notes-close {
   position: absolute;
   top: 0.6rem;
   right: 0.6rem;
@@ -489,17 +521,17 @@ html.liner-open { overflow: hidden; }
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--music-muted);
+  color: var(--scene-muted);
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
 
-  &:hover { background: var(--music-paper); color: var(--music-ink); }
+  &:hover { background: var(--scene-paper); color: var(--scene-ink); }
 }
 
-.liner-cover {
-  aspect-ratio: 1;
-  background: var(--music-paper);
+.notes-cover {
+  aspect-ratio: var(--cover-ratio);
+  background: var(--scene-paper);
   box-shadow: 0 2px 7px rgba(20, 30, 24, 0.12);
 
   img {
@@ -510,12 +542,12 @@ html.liner-open { overflow: hidden; }
   }
 }
 
-.liner-body {
+.notes-body {
   align-self: center;
   min-width: 0;
   padding-right: 1.5rem;
 
-  .listening-eyebrow { margin-bottom: 0.6rem; }
+  .scene-eyebrow { margin-bottom: 0.6rem; }
 
   h3 {
     margin: 0 0 0.4rem;
@@ -525,27 +557,27 @@ html.liner-open { overflow: hidden; }
     letter-spacing: -0.02em;
   }
 
-  .liner-artist {
-    color: var(--music-muted);
+  .notes-by {
+    color: var(--scene-muted);
     font-size: 0.9rem;
     margin-bottom: 1rem;
   }
 
-  .liner-note {
+  .notes-text {
     font-size: 0.95rem;
     line-height: 1.7;
     margin-bottom: 0.75rem;
   }
 
-  .liner-track {
-    color: var(--music-muted);
+  .notes-pick {
+    color: var(--scene-muted);
     font-size: 0.85rem;
 
-    strong { color: var(--music-ink); font-weight: 600; }
+    strong { color: var(--scene-ink); font-weight: 600; }
   }
 }
 
-.liner-actions {
+.notes-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -556,12 +588,12 @@ html.liner-open { overflow: hidden; }
   a { font-weight: 600; }
 }
 
-.liner-play {
+.notes-play {
   padding: 0.45rem 1rem;
-  border: 1px solid var(--music-ink);
+  border: 1px solid var(--scene-ink);
   border-radius: 999px;
-  background: var(--music-ink);
-  color: var(--music-paper);
+  background: var(--scene-ink);
+  color: var(--scene-paper);
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -570,7 +602,7 @@ html.liner-open { overflow: hidden; }
   &:hover { opacity: 0.88; }
 }
 
-.liner-player {
+.notes-player {
   grid-column: 1 / -1;
 
   iframe {
@@ -583,19 +615,19 @@ html.liner-open { overflow: hidden; }
   }
 }
 
-.liner-nav {
+.notes-nav {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding-top: 1rem;
-  border-top: 1px solid var(--music-line);
+  border-top: 1px solid var(--scene-line);
 
   button {
     padding: 0.25rem 0;
     border: 0;
     background: transparent;
-    color: var(--music-ink);
+    color: var(--scene-ink);
     font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;
@@ -603,70 +635,61 @@ html.liner-open { overflow: hidden; }
     &:disabled { opacity: 0.4; cursor: default; }
   }
 
-  .liner-position {
-    color: var(--music-muted);
+  .notes-position {
+    color: var(--scene-muted);
     font-family: monospace;
     font-size: 0.7rem;
   }
 }
 
-.liner-notes button:focus-visible, .liner-notes a:focus-visible {
-  outline: 2px solid var(--music-accent);
+.scene-notes button:focus-visible, .scene-notes a:focus-visible {
+  outline: 2px solid var(--scene-accent);
   outline-offset: 3px;
 }
 
-html[data-theme='dark'] .listening-room {
-  --music-ink: #e9e6dc;
-  --music-muted: #aeb8af;
-  --music-paper: #292f2b;
-  --music-line: #454e46;
-  --music-accent: #d9aa78;
-  --music-fusion: #8bbeb0;
-}
-
 @media (max-width: 767px) {
-  .listening-hero {
+  .scene-hero {
     grid-template-columns: 1fr;
     gap: 2rem;
     padding-top: 0;
     padding-bottom: 2rem;
   }
 
-  .listening-art { max-width: 420px; width: 100%; margin: 0 auto; }
-  .listening-intro h1 { font-size: 2.65rem; }
+  .scene-art { max-width: 420px; width: 100%; margin: 0 auto; }
+  .scene-intro h1 { font-size: 2.65rem; }
 
-  .music-side {
+  .scene-section {
     grid-template-columns: 65px minmax(0, 1fr);
     gap: 1.1rem;
     padding: 2.25rem 0;
 
-    .music-side-label > span { width: 52px; height: 52px; font-size: 1.5rem; }
-    .music-side-label p { display: none; }
+    .scene-section-label > span { width: 52px; height: 52px; font-size: 1.5rem; }
+    .scene-section-label p { display: none; }
   }
 
-  .music-side-content h2 { font-size: 1.6rem; }
-  .music-side-content .music-side-intro { font-size: 1.15rem; }
-  .listening-divider { font-size: 0.62rem; letter-spacing: 0; }
-  .record-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 1.1rem; }
-  .record-shelf-heading { flex-direction: column; gap: 0.35rem; }
-  .record .record-title { font-size: 0.9rem; }
-  .fusion-favorite { grid-template-columns: 1fr; gap: 1.5rem; }
-  .fusion-favorite h3 { font-size: 1.65rem; }
-  .record-controls { margin-top: 0; }
+  .scene-section-content h2 { font-size: 1.6rem; }
+  .scene-section-content .scene-section-intro { font-size: 1.15rem; }
+  .scene-divider { font-size: 0.62rem; letter-spacing: 0; }
+  .collection-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 1.1rem; }
+  .collection-heading { flex-direction: column; gap: 0.35rem; }
+  .collection-item .item-title { font-size: 0.9rem; }
+  .scene-feature { grid-template-columns: 1fr; gap: 1.5rem; }
+  .scene-feature h3 { font-size: 1.65rem; }
+  .collection-controls { margin-top: 0; }
   .timeline-year { flex: 0 0 104px; }
 
-  .liner-notes-inner {
+  .notes-inner {
     grid-template-columns: 1fr;
     gap: 1.1rem;
     padding: 1.25rem;
   }
 
-  .liner-cover { width: 55%; max-width: 200px; }
-  .liner-body { padding-right: 0; }
-  .liner-body h3 { font-size: 1.45rem; }
+  .notes-cover { width: 55%; max-width: 200px; }
+  .notes-body { padding-right: 0; }
+  .notes-body h3 { font-size: 1.45rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .record-cover { transition: none; }
-  .record:hover .record-cover, .record:focus-visible .record-cover { transform: none; }
+  .item-cover { transition: none; }
+  .collection-item:hover .item-cover, .collection-item:focus-visible .item-cover { transform: none; }
 }

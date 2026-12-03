@@ -1,0 +1,30 @@
+{%- comment -%}
+  The panel an item opens: cover, details, an optional player and links, and
+  previous/next. beyond.js fills it in. Its wording comes from the page's
+  `labels`: notes (the panel's name), pick and play.
+{%- endcomment -%}
+{%- assign labels = page.labels -%}
+<dialog class="scene-notes" aria-labelledby="notes-title">
+  <div class="notes-inner">
+    <button type="button" class="notes-close" aria-label="Close {{ labels.notes | downcase }}">×</button>
+    <div class="notes-cover"><img alt="" width="{{ page.covers.width }}" height="{{ page.covers.height }}"></div>
+    <div class="notes-body">
+      <p class="scene-eyebrow">{{ labels.notes }}</p>
+      <h3 id="notes-title"></h3>
+      <p class="notes-by"></p>
+      <p class="notes-text" hidden></p>
+      <p class="notes-pick" hidden>{{ labels.pick }} <strong></strong></p>
+      <div class="notes-actions">
+        <button type="button" class="notes-play"><span aria-hidden="true">▶</span> {{ labels.play }}</button>
+        <a class="notes-source" target="_blank" rel="noopener noreferrer"></a>
+        <a class="notes-more" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </div>
+    <div class="notes-player" hidden></div>
+    <div class="notes-nav">
+      <button type="button" class="notes-prev"><span aria-hidden="true">←</span> Previous</button>
+      <span class="notes-position" aria-live="polite"></span>
+      <button type="button" class="notes-next">Next <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</dialog>

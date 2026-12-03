@@ -1,0 +1,20 @@
+{%- comment -%}
+  One item shown large, with its details and links beside the cover.
+
+  Usage: {% include beyond/feature.html item=site.data.beyond.music.jazz_fusion.first
+           eyebrow="A favorite on this side" link="Listen on Apple Music" %}
+    link   text for the item's `url`; its `more` link follows when it has one
+{%- endcomment -%}
+{%- assign feature = include.item -%}
+<div class="scene-feature">
+  {% include beyond/item.html item=feature cover_only=true %}
+  <div class="feature-details">
+    <p class="scene-eyebrow">{{ include.eyebrow }}</p>
+    <h3>{{ feature.title }}</h3>
+    <p class="feature-by">{{ feature.by }} <span>· {{ feature.year }}</span></p>
+    <a href="{{ feature.url }}" target="_blank" rel="noopener noreferrer">{{ include.link }} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+    {%- if feature.more %}
+    <a href="{{ feature.more }}" target="_blank" rel="noopener noreferrer">{{ feature.more_label | default: page.labels.more }} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+    {%- endif %}
+  </div>
+</div>
