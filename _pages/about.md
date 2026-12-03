@@ -21,15 +21,19 @@ research_areas:
   - Agentic systems infrastructure
 
 research_highlights:
-  - name: JEVDB
+  - name: UniBays
     area: Semantic data systems
-    vision: JEVDB is a next-generation database engine for scalable semantic query processing.
+    vision: "UniBays is the next generation of JEVDB, built on a new principle: prune first, optimize globally."
     description: >
-      It brings AI-powered understanding into the database, with the vision of
-      making queries over unstructured data as natural and scalable as queries
-      over structured tables.
+      Where JEVDB made each semantic decision fast and cheap, UniBays decides which
+      decisions matter for the whole query. It prunes candidates through relational
+      reduction and a reusable semantic index, then escalates to a frontier LLM only
+      the judgments that affect query-level precision and recall, scaling to
+      billion-scale multi-join candidate spaces where existing engines time out.
     links:
-      - label: Paper
+      - label: UniBays paper
+        url: https://arxiv.org/abs/2612.02918
+      - label: JEVDB paper
         url: https://arxiv.org/abs/2610.02046
       - label: Website
         url: https://www.jevdb.org/
@@ -67,4 +71,4 @@ experience:
 
 I build **database systems and AI for data management**. At Purdue, I work with [Prof. Chunwei Liu](https://www.cs.purdue.edu/people/faculty/chunwei.html) on efficient semantic query processing and realistic workloads for cloud analytics.
 
-I am the student lead of [JEVDB](https://www.jevdb.org/). My broader interests include execution-aware workload synthesis and infrastructure for agentic systems, from trajectory management to reproducible evaluation.
+I am the student lead of [JEVDB](https://www.jevdb.org/) and its next generation, [UniBays](https://arxiv.org/abs/2612.02918) (under review). My broader interests include execution-aware workload synthesis and infrastructure for agentic systems, from trajectory management to reproducible evaluation.
