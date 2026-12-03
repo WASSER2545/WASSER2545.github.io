@@ -25,11 +25,9 @@ research_highlights:
     area: Semantic data systems
     vision: "UniBays is the next generation of JEVDB, built on a new principle: prune first, optimize globally."
     description: >
-      Where JEVDB made each semantic decision fast and cheap, UniBays decides which
-      decisions matter for the whole query. It prunes candidates through relational
-      reduction and a reusable semantic index, then escalates to a frontier LLM only
-      the judgments that affect query-level precision and recall, scaling to
-      billion-scale multi-join candidate spaces where existing engines time out.
+      Where JEVDB made each semantic decision fast and cheap, UniBays optimizes over
+      the query's Boolean lineage, escalating to a frontier LLM only the judgments
+      that matter.
     links:
       - label: UniBays paper
         url: https://arxiv.org/abs/2612.02918
