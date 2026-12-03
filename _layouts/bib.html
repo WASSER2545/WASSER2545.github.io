@@ -4,8 +4,10 @@
       <div class="pub-item">
         <!-- Title -->
         <div class="pub-title-line">
-        {%- if entry.selected -%}
-          <span class="pub-title">{{entry.title}}</span>
+        {%- if entry.url -%}
+          <a href="{{ entry.url }}" class="pub-title">{{entry.title}}</a>
+        {%- elsif entry.arxiv -%}
+          <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="pub-title">{{entry.title}}</a>
         {%- elsif entry.pdf -%}
           {% if entry.pdf contains '://' -%}
           <a href="{{ entry.pdf }}" class="pub-title">{{entry.title}}</a>

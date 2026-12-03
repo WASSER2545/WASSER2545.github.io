@@ -8,7 +8,7 @@ middle_name:
 last_name: Wang
 email: wang7690 at purdue dot edu
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Ph.D. student at Purdue University working on AI for databases, cloud benchmarking, and data systems.
+  Ph.D. student at Purdue University building semantic data systems (JEVDB, UniBays), realistic workloads for cloud analytics benchmarking, and agentic systems infrastructure.
 footer_text: >
 keywords: Zhengle Wang, database, benchmarking, AI for systems, cloud OLAP  # add your own keywords or leave empty
 
@@ -63,7 +63,7 @@ max_width: 1080px
 # Display links to the page with a preview object on social media.
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+og_image: https://wasser2545.github.io/assets/img/avatar-photo.png # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Social integration

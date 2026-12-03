@@ -720,6 +720,11 @@ footer.sticky-bottom {
     color: var(--global-text-color);
   }
 
+  a.pub-title:hover {
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
+
   .pub-author {
     font-size: 0.85rem;
     line-height: 1.65;

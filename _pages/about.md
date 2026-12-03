@@ -36,7 +36,7 @@ research_highlights:
       - label: Website
         url: https://www.jevdb.org/
   - name: Workload Synthesis
-    area: Cloud analytics benchmarking
+    area: Cloud analytics & benchmarking
     vision: Workload Synthesis brings production realism to benchmarking for modern data systems.
     description: >
       Through PBench and ResQ, it turns production traces into runnable workloads,
