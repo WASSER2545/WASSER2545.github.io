@@ -1,0 +1,8 @@
+{%- comment -%}
+  Estimated reading time for a post, at about 230 words per minute.
+  Usage: {% include reading_time.html content=post.content %}
+{%- endcomment -%}
+{%- assign reading_words = include.content | strip_html | number_of_words -%}
+{%- assign reading_minutes = reading_words | divided_by: 230.0 | ceil -%}
+{%- if reading_minutes < 1 -%}{%- assign reading_minutes = 1 -%}{%- endif -%}
+{{ reading_minutes }} min read

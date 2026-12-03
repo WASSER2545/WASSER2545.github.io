@@ -1,27 +1,15 @@
 ---
 layout: default
 ---
-
-<div class="post">
+{%- assign post_count = page.posts | size -%}
+<div class="post blog-archive">
 
   <header class="post-header">
-    <h1 class="post-title"> <i class="fas fa-calendar fa-sm"></i> {{ page.date | date: "%Y" }} </h1>
-    <p class="post-description"> an archive of posts from this year </p>
+    <a class="archive-back" href="{{ '/blog/' | relative_url }}">← All writing</a>
+    <h2 class="post-title">{{ page.date | date: "%Y" }}</h2>
+    <p class="post-description">{{ post_count }} {% if post_count == 1 %}post{% else %}posts{% endif %} from this year</p>
   </header>
 
-  <article>
-    <div class="table-responsive">
-      <table class="table table-sm table-borderless">
-        {% for post in page.posts %}
-        <tr>
-          <th scope="row">{{ post.date | date: "%b %-d, %Y" }}</th>
-          <td>
-              <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-          </td>
-        </tr>
-      {% endfor %}
-      </table>
-    </div>
-  </article>
+  {% include post_list.html posts=page.posts %}
 
 </div>

@@ -332,6 +332,289 @@
   a { font-size: 0.85rem; }
 }
 
+// ---- Shelf controls: artist filter and shelf/timeline views ----
+.record-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin: -0.5rem 0 1.75rem;
+}
+
+.record-filter, .record-view {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.record-controls button {
+  padding: 0.28rem 0.75rem;
+  border: 1px solid var(--music-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--music-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  cursor: pointer;
+
+  &:hover { color: var(--music-ink); border-color: var(--music-muted); }
+
+  &:focus-visible {
+    outline: 2px solid var(--music-accent);
+    outline-offset: 2px;
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--music-ink);
+    border-color: var(--music-ink);
+    color: var(--music-paper);
+  }
+}
+
+.record-view button {
+  font-family: monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+// ---- Timeline: one column per year, empty years kept as ticks ----
+.record-timeline {
+  display: flex;
+  margin: 0;
+  padding: 0.25rem 0 1rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.timeline-year {
+  flex: 1 1 104px;
+  min-width: 84px;
+  padding-right: 0.9rem;
+  scroll-snap-align: start;
+
+  &.is-empty, &.is-quiet { flex: 0 0 2.75rem; min-width: 0; }
+
+  .timeline-label {
+    position: relative;
+    display: block;
+    margin: 0 -0.9rem 1.1rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--music-line);
+    color: var(--music-muted);
+    font-family: monospace;
+    font-size: 0.7rem;
+    line-height: 1.2;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--music-accent);
+    }
+  }
+
+  &.is-empty .timeline-label, &.is-quiet .timeline-label { opacity: 0.55; }
+  &.is-empty .timeline-label::after, &.is-quiet .timeline-label::after { background: var(--music-line); }
+
+  ul {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.record-compact {
+  .record-title {
+    margin-top: 0.6rem;
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .record-artist-name {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--music-muted);
+    font-size: 0.66rem;
+  }
+
+  .record-cover .record-open {
+    right: 0.35rem;
+    bottom: 0.35rem;
+    width: 1.3rem;
+    height: 1.3rem;
+    font-size: 0.75rem;
+  }
+}
+
+// ---- Liner notes panel ----
+html.liner-open { overflow: hidden; }
+
+.liner-notes {
+  width: calc(100vw - 2rem);
+  max-width: 760px;
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 1px solid var(--music-line);
+  border-radius: 8px;
+  background: var(--global-bg-color);
+  color: var(--music-ink);
+  box-shadow: 0 24px 60px rgba(10, 14, 12, 0.35);
+
+  &::backdrop { background: rgba(12, 16, 14, 0.62); }
+}
+
+.liner-notes-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 1.75rem;
+  padding: 1.75rem;
+}
+
+.liner-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--music-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover { background: var(--music-paper); color: var(--music-ink); }
+}
+
+.liner-cover {
+  aspect-ratio: 1;
+  background: var(--music-paper);
+  box-shadow: 0 2px 7px rgba(20, 30, 24, 0.12);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.liner-body {
+  align-self: center;
+  min-width: 0;
+  padding-right: 1.5rem;
+
+  .listening-eyebrow { margin-bottom: 0.6rem; }
+
+  h3 {
+    margin: 0 0 0.4rem;
+    font-family: Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .liner-artist {
+    color: var(--music-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .liner-note {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 0.75rem;
+  }
+
+  .liner-track {
+    color: var(--music-muted);
+    font-size: 0.85rem;
+
+    strong { color: var(--music-ink); font-weight: 600; }
+  }
+}
+
+.liner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.1rem;
+  margin-top: 1.25rem;
+  font-size: 0.82rem;
+
+  a { font-weight: 600; }
+}
+
+.liner-play {
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--music-ink);
+  border-radius: 999px;
+  background: var(--music-ink);
+  color: var(--music-paper);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  span { margin-right: 0.2rem; }
+  &:hover { opacity: 0.88; }
+}
+
+.liner-player {
+  grid-column: 1 / -1;
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 175px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+  }
+}
+
+.liner-nav {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--music-line);
+
+  button {
+    padding: 0.25rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--music-ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled { opacity: 0.4; cursor: default; }
+  }
+
+  .liner-position {
+    color: var(--music-muted);
+    font-family: monospace;
+    font-size: 0.7rem;
+  }
+}
+
+.liner-notes button:focus-visible, .liner-notes a:focus-visible {
+  outline: 2px solid var(--music-accent);
+  outline-offset: 3px;
+}
+
 html[data-theme='dark'] .listening-room {
   --music-ink: #e9e6dc;
   --music-muted: #aeb8af;
@@ -369,6 +652,18 @@ html[data-theme='dark'] .listening-room {
   .record .record-title { font-size: 0.9rem; }
   .fusion-favorite { grid-template-columns: 1fr; gap: 1.5rem; }
   .fusion-favorite h3 { font-size: 1.65rem; }
+  .record-controls { margin-top: 0; }
+  .timeline-year { flex: 0 0 104px; }
+
+  .liner-notes-inner {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+    padding: 1.25rem;
+  }
+
+  .liner-cover { width: 55%; max-width: 200px; }
+  .liner-body { padding-right: 0; }
+  .liner-body h3 { font-size: 1.45rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
