@@ -1,10 +1,11 @@
-// Beyond Research scenes (_layouts/beyond-scene.html). Everything below is
-// shared; a scene's own colors and cover shape come first.
+// Beyond Research: the /beyond/ hub (_layouts/beyond-hub.html) and its scenes
+// (_layouts/beyond-scene.html). Everything below is shared; each scene's own
+// colors and cover shape come first.
 
 // ---- Scene palettes and cover shape ----
-// A scene starts from the site's colors and square covers. To give one its
-// own, add a block for .beyond-scene[data-scene='<name>'] and a dark-theme
-// version, e.g. a film scene with posters: --cover-ratio: 2 / 3.
+// A scene starts from the site's colors and square covers on a four-wide
+// shelf. To give one its own, add a block for [data-scene='<name>'] and a
+// dark-theme version; it also colors that scene's card on /beyond/.
 .beyond-scene {
   --scene-ink: var(--global-text-color);
   --scene-muted: var(--global-text-color-light);
@@ -13,9 +14,11 @@
   --scene-accent: var(--global-theme-color);
   --scene-accent-2: var(--global-theme-color);
   --cover-ratio: 1;
+  --cover-fit: contain;
+  --shelf-columns: 4;
 }
 
-.beyond-scene[data-scene='music'] {
+[data-scene='music'] {
   --scene-ink: #243c37;
   --scene-muted: #65736c;
   --scene-paper: #f5f1e8;
@@ -24,13 +27,34 @@
   --scene-accent-2: #32685f;
 }
 
-html[data-theme='dark'] .beyond-scene[data-scene='music'] {
+html[data-theme='dark'] [data-scene='music'] {
   --scene-ink: #e9e6dc;
   --scene-muted: #aeb8af;
   --scene-paper: #292f2b;
   --scene-line: #454e46;
   --scene-accent: #d9aa78;
   --scene-accent-2: #8bbeb0;
+}
+
+[data-scene='film'] {
+  --scene-ink: #2b2530;
+  --scene-muted: #6e6670;
+  --scene-paper: #f3eee8;
+  --scene-line: #ddd5cf;
+  --scene-accent: #a8473a;
+  --scene-accent-2: #2e5878;
+  --cover-ratio: 2 / 3;
+  --cover-fit: cover;
+  --shelf-columns: 5;
+}
+
+html[data-theme='dark'] [data-scene='film'] {
+  --scene-ink: #ece6e2;
+  --scene-muted: #b5abb0;
+  --scene-paper: #2c272b;
+  --scene-line: #4a4247;
+  --scene-accent: #e3907f;
+  --scene-accent-2: #8fb3d0;
 }
 
 // ---- Shell: hero, divider, sections, closing note ----
@@ -66,6 +90,9 @@ html[data-theme='dark'] .beyond-scene[data-scene='music'] {
   letter-spacing: 0.13em;
   text-transform: uppercase;
   margin-bottom: 1.25rem;
+
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; }
 }
 
 .scene-intro {
@@ -243,7 +270,7 @@ html[data-theme='dark'] .beyond-scene[data-scene='music'] {
 
 .collection-shelf {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--shelf-columns), minmax(0, 1fr));
   gap: 2.25rem 1.5rem;
   padding: 0;
   margin: 0;
@@ -293,7 +320,7 @@ html[data-theme='dark'] .beyond-scene[data-scene='music'] {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: var(--cover-fit);
   }
 
   .item-open {
@@ -362,6 +389,135 @@ html[data-theme='dark'] .beyond-scene[data-scene='music'] {
   }
 
   a { font-size: 0.85rem; }
+}
+
+// ---- Links to the other scenes ----
+.scene-elsewhere {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--scene-line);
+  font-size: 0.85rem;
+
+  > span {
+    color: var(--scene-muted);
+    font-family: monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  a { font-weight: 600; }
+}
+
+// ---- Hub: one card per scene ----
+.hub-hero {
+  padding: 1rem 0 2.5rem;
+
+  h1 {
+    font-size: clamp(2.5rem, 4.2vw, 3.3rem);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: -0.045em;
+    margin: 0 0 1.25rem;
+  }
+
+  .scene-lead {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 32rem;
+    margin: 0;
+  }
+}
+
+// Each card spans two rows of the list (covers, then text) through subgrid,
+// so square covers and posters end on the same line and the text lines up.
+.hub-scenes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hub-scene {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+
+.beyond-scene .hub-scene > a {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 1.4rem;
+  padding: 1.5rem;
+  border: 1px solid var(--scene-line);
+  border-radius: 4px;
+  background: var(--scene-paper);
+  color: var(--scene-ink);
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+
+  &:hover, &:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(20, 24, 22, 0.12);
+  }
+
+  &:hover h2 { text-decoration: underline; }
+}
+
+.hub-covers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  align-self: end;
+  gap: 0.6rem;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--cover-ratio);
+    object-fit: var(--cover-fit);
+    box-shadow: 0 2px 7px rgba(20, 30, 24, 0.14);
+  }
+}
+
+.hub-scene-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  .scene-eyebrow { margin-bottom: 0.6rem; }
+
+  h2 {
+    margin: 0 0 0.7rem;
+    font-family: Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .hub-scene-summary {
+    margin: 0 0 1.25rem;
+    color: var(--scene-muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .hub-scene-meta {
+    margin-top: auto;
+    color: var(--scene-accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
 }
 
 // ---- Collection controls: filter and shelf/timeline views ----
@@ -454,6 +610,7 @@ html[data-theme='dark'] .beyond-scene[data-scene='music'] {
 
   &.is-empty .timeline-label, &.is-quiet .timeline-label { opacity: 0.55; }
   &.is-empty .timeline-label::after, &.is-quiet .timeline-label::after { background: var(--scene-line); }
+  &.is-gap .timeline-label { border-bottom-style: dashed; letter-spacing: 0.1em; }
 
   ul {
     display: grid;
@@ -538,7 +695,7 @@ html.notes-open { overflow: hidden; }
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: var(--cover-fit);
   }
 }
 
@@ -684,7 +841,9 @@ html.notes-open { overflow: hidden; }
     padding: 1.25rem;
   }
 
-  .notes-cover { width: 55%; max-width: 200px; }
+  .notes-cover { width: 55%; max-width: calc(200px * (var(--cover-ratio))); }
+  .hub-scenes { grid-template-columns: 1fr; }
+  .hub-hero h1 { font-size: 2.65rem; }
   .notes-body { padding-right: 0; }
   .notes-body h3 { font-size: 1.45rem; }
 }
@@ -692,4 +851,6 @@ html.notes-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .item-cover { transition: none; }
   .collection-item:hover .item-cover, .collection-item:focus-visible .item-cover { transform: none; }
+  .beyond-scene .hub-scene > a { transition: none; }
+  .beyond-scene .hub-scene > a:hover, .beyond-scene .hub-scene > a:focus-visible { transform: none; }
 }

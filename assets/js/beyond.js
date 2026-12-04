@@ -2,6 +2,21 @@
 // timeline and filtered, and every item opens a notes panel. Without
 // JavaScript the covers simply link out.
 {
+  // Old links such as /beyond/#jazz-fusion point at sections that now live
+  // on a scene's own page; each hub card lists the sections its scene has.
+  const hub = document.querySelector('.beyond-hub');
+  let target = '';
+  try {
+    target = decodeURIComponent(location.hash.slice(1));
+  } catch (error) {
+    target = '';
+  }
+  if (hub && target && !document.getElementById(target)) {
+    const card = Array.from(hub.querySelectorAll('[data-anchors]'))
+      .find(link => link.dataset.anchors.split(' ').indexOf(target) >= 0);
+    if (card) location.replace(card.href + location.hash);
+  }
+
   const scene = document.querySelector('.beyond-scene');
 
   if (scene) {

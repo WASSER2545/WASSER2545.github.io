@@ -65,11 +65,15 @@
               <!-- Other pages -->
               {%- assign sorted_pages = site.pages | sort: "nav_order" -%}
               {%- for p in sorted_pages -%}
+              {%- comment -%} A page can light up its parent's tab with nav_parent: <the parent's permalink>. {%- endcomment -%}
+              {%- assign nav_current = false -%}
+              {%- if page.title == p.title -%}{%- assign nav_current = true -%}{%- endif -%}
+              {%- if page.nav_parent and page.nav_parent == p.permalink -%}{%- assign nav_current = true -%}{%- endif -%}
               {%- if p.nav and p.autogen == nil -%}
               {%- if p.dropdown %}
-              <li class="nav-item dropdown {% if page.title == p.title %}active{% endif %}">
+              <li class="nav-item dropdown {% if nav_current %}active{% endif %}">
                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{ p.title }}
-                  {%- if page.title == p.title -%}
+                  {%- if nav_current -%}
                   <span class="sr-only">(current)</span>
                   {%- endif -%}
                 </a>
@@ -84,9 +88,9 @@
                 </div>
               </li>
               {%- else %}
-              <li class="nav-item {% if page.title == p.title %}active{% endif %}">
+              <li class="nav-item {% if nav_current %}active{% endif %}">
                 <a class="nav-link" href="{{ p.url | relative_url }}">{{ p.title }}
-                  {%- if page.title == p.title -%}
+                  {%- if nav_current -%}
                   <span class="sr-only">(current)</span>
                   {%- endif -%}
                 </a>

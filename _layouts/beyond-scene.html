@@ -3,14 +3,15 @@ layout: default
 ---
 {%- comment -%}
   A Beyond Research scene: hero, divider, the page's own sections, a closing
-  note, and the notes panel that its items open. The page's front matter sets
-  the words and pictures (see _pages/beyond.md); colors and cover shape are
-  set per scene in _sass/_beyond.scss.
+  note, links to the other scenes, and the notes panel that its items open.
+  The page's front matter sets the words and pictures (see
+  _pages/beyond/music.md); colors and cover shape are set per scene in
+  _sass/_beyond.scss. /beyond/ lists every page that sets `scene`.
 {%- endcomment -%}
 <article class="beyond-scene" data-scene="{{ page.scene }}">
   <header class="scene-hero">
     <div class="scene-intro">
-      <p class="scene-eyebrow">Beyond Research / {{ page.scene_title }}</p>
+      <p class="scene-eyebrow"><a href="{{ '/beyond/' | relative_url }}">Beyond Research</a> / {{ page.title }}</p>
       <h1>{{ page.headline }}</h1>
       {%- if page.lead %}
       <p class="scene-lead">{{ page.lead }}</p>
@@ -47,6 +48,16 @@ layout: default
     <p>{{ page.closing.text }}</p>
     <a href="{{ page.closing.url }}">{{ page.closing.link }} <span aria-hidden="true">↗</span></a>
   </footer>
+  {%- endif %}
+  {%- assign other_scenes = site.pages | where_exp: "p", "p.scene != nil" | where_exp: "p", "p.url != page.url" | sort: "scene_order" %}
+  {%- if other_scenes.size > 0 %}
+
+  <nav class="scene-elsewhere" aria-label="More from Beyond Research">
+    <span>Also beyond research</span>
+    {%- for other in other_scenes %}
+    <a href="{{ other.url | relative_url }}" data-scene="{{ other.scene }}">{{ other.title }} <span aria-hidden="true">→</span></a>
+    {%- endfor %}
+  </nav>
   {%- endif %}
 
   {% include beyond/notes.html %}

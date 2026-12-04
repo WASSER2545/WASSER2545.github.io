@@ -1,0 +1,78 @@
+# The film scene on /beyond/film/ (_pages/beyond/film.md). Posters are the
+# ones on each film's Wikipedia page, kept in assets/img/beyond/films/.
+#
+# Every item has:
+#   title, by, year   shown under the poster and in the program-notes panel
+#   cover             image file name
+#   url               the film's Letterboxd page
+# Optional:
+#   note              a sentence or two about the film
+#   pick              a scene to watch for
+#   more, more_label  one more link and its text
+
+favorites:
+  - title: Once Upon a Time in America
+    by: Sergio Leone
+    year: 1984
+    cover: once-upon-a-time-in-america.jpg
+    url: https://letterboxd.com/film/once-upon-a-time-in-america/
+  - title: Nostalghia
+    by: Andrei Tarkovsky
+    year: 1983
+    cover: nostalghia.jpg
+    url: https://letterboxd.com/film/nostalgia-1983/
+  - title: Landscape in the Mist
+    by: Theo Angelopoulos
+    year: 1988
+    cover: landscape-in-the-mist.jpg
+    url: https://letterboxd.com/film/landscape-in-the-mist/
+  - title: "The Lord of the Rings: The Fellowship of the Ring"
+    by: Peter Jackson
+    year: 2001
+    cover: the-fellowship-of-the-ring.jpg
+    url: https://letterboxd.com/film/the-lord-of-the-rings-the-fellowship-of-the-ring/
+  - title: "The Lord of the Rings: The Two Towers"
+    by: Peter Jackson
+    year: 2002
+    cover: the-two-towers.jpg
+    url: https://letterboxd.com/film/the-lord-of-the-rings-the-two-towers/
+  - title: "The Lord of the Rings: The Return of the King"
+    by: Peter Jackson
+    year: 2003
+    cover: the-return-of-the-king.jpg
+    url: https://letterboxd.com/film/the-lord-of-the-rings-the-return-of-the-king/
+  - title: Taxi Driver
+    by: Martin Scorsese
+    year: 1976
+    cover: taxi-driver.jpg
+    url: https://letterboxd.com/film/taxi-driver/
+  - title: Pink Floyd – The Wall
+    by: Alan Parker
+    year: 1982
+    cover: pink-floyd-the-wall.jpg
+    url: https://letterboxd.com/film/pink-floyd-the-wall/
+  - title: Crash
+    by: Paul Haggis
+    year: 2004
+    cover: crash.jpg
+    url: https://letterboxd.com/film/crash-2004/
+  - title: Murder on the Orient Express
+    by: Sidney Lumet
+    year: 1974
+    cover: murder-on-the-orient-express.jpg
+    url: https://letterboxd.com/film/murder-on-the-orient-express/
+  - title: Phantom of the Paradise
+    by: Brian De Palma
+    year: 1974
+    cover: phantom-of-the-paradise.jpg
+    url: https://letterboxd.com/film/phantom-of-the-paradise/
+  - title: Fargo
+    by: Joel and Ethan Coen
+    year: 1996
+    cover: fargo.jpg
+    url: https://letterboxd.com/film/fargo/
+  - title: Inu-Oh
+    by: Masaaki Yuasa
+    year: 2021
+    cover: inu-oh.jpg
+    url: https://letterboxd.com/film/inu-oh/

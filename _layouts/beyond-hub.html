@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{%- comment -%}
+  /beyond/: one card for every page that sets `scene`, in `scene_order`, each
+  in its scene's colors with the first few covers from its data file.
+  Words come from the page's front matter (see _pages/beyond.md).
+{%- endcomment -%}
+{%- assign scenes = site.pages | where_exp: "p", "p.scene != nil" | sort: "scene_order" -%}
+<article class="beyond-scene beyond-hub">
+  <header class="hub-hero">
+    <p class="scene-eyebrow">Beyond Research</p>
+    <h1>{{ page.headline }}</h1>
+    {%- if page.lead %}
+    <p class="scene-lead">{{ page.lead }}</p>
+    {%- endif %}
+  </header>
+
+  <ul class="hub-scenes">
+    {%- for s in scenes %}
+    {%- assign s_items = '' | split: '' %}
+    {%- for list in site.data.beyond[s.scene] %}
+    {%- assign s_items = s_items | concat: list[1] %}
+    {%- endfor %}
+    {%- assign s_anchors = s.jumps.links | map: 'target' | join: ' ' %}
+    <li class="hub-scene" data-scene="{{ s.scene }}">
+      <a href="{{ s.url | relative_url }}"{% if s_anchors != '' %} data-anchors="{{ s_anchors }}"{% endif %}>
+        <div class="hub-covers" aria-hidden="true">
+          {%- for item in s_items limit: 4 %}
+          <img src="{{ item.cover | prepend: s.covers.path | relative_url }}" alt="" width="{{ s.covers.width }}" height="{{ s.covers.height }}" loading="lazy" decoding="async">
+          {%- endfor %}
+        </div>
+        <div class="hub-scene-text">
+          <span class="scene-eyebrow">{{ s.title }}</span>
+          <h2>{{ s.headline | replace: '<br>', ' ' }}</h2>
+          <p class="hub-scene-summary">{{ s.lead }}</p>
+          <span class="hub-scene-meta">{{ s_items | size }} {{ s.labels.unit }} <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+
+  {{ content }}
+  {%- if page.closing %}
+
+  <footer class="scene-closing">
+    <p>{{ page.closing.text }}</p>
+    <a href="{{ page.closing.url }}">{{ page.closing.link }} <span aria-hidden="true">↗</span></a>
+  </footer>
+  {%- endif %}
+</article>
+
+<script defer src="{{ '/assets/js/beyond.js' | relative_url }}"></script>
