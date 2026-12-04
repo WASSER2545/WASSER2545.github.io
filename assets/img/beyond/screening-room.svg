@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 560 560">
+  <defs>
+    <radialGradient id="reel">
+      <stop offset="0" stop-color="#3b3a40"/>
+      <stop offset=".55" stop-color="#1e1d22"/>
+      <stop offset=".8" stop-color="#36353b"/>
+      <stop offset="1" stop-color="#19181d"/>
+    </radialGradient>
+    <mask id="cutouts">
+      <rect width="560" height="560" fill="#fff"/>
+      <g fill="#000">
+        <circle cx="348" cy="168" r="43"/><circle cx="451" cy="243" r="43"/>
+        <circle cx="411" cy="363" r="43"/><circle cx="285" cy="363" r="43"/>
+        <circle cx="245" cy="243" r="43"/>
+      </g>
+    </mask>
+    <pattern id="paper" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#ede7d9"/>
+      <path d="M0 2h2m3 4h2" stroke="#b5ab99" stroke-width=".4" opacity=".35"/>
+    </pattern>
+    <clipPath id="card"><rect x="38" y="86" width="355" height="376" rx="2"/></clipPath>
+  </defs>
+  <ellipse cx="291" cy="486" rx="224" ry="17" fill="#26222a" opacity=".08"/>
+  <g transform="rotate(10 348 276)">
+    <circle cx="348" cy="276" r="192" fill="url(#reel)" mask="url(#cutouts)"/>
+    <g fill="none" stroke="#a9a3ad" stroke-width=".7" opacity=".28">
+      <circle cx="348" cy="276" r="185"/><circle cx="348" cy="276" r="178"/>
+      <circle cx="348" cy="276" r="160"/>
+    </g>
+    <circle cx="348" cy="276" r="56" fill="#a8473a"/>
+    <circle cx="348" cy="276" r="48" fill="none" stroke="#ede7d9" opacity=".5"/>
+    <text x="348" y="258" fill="#fff3de" text-anchor="middle" font-family="Georgia,serif" font-size="12">BEYOND</text>
+    <text x="348" y="303" fill="#fff3de" text-anchor="middle" font-family="Georgia,serif" font-size="12">RESEARCH</text>
+    <circle cx="348" cy="276" r="7" fill="#19181d"/>
+  </g>
+  <g transform="rotate(-6 216 274)">
+    <rect x="43" y="92" width="355" height="376" rx="2" fill="#2a2030" opacity=".13"/>
+    <rect x="38" y="86" width="355" height="376" rx="2" fill="url(#paper)"/>
+    <g clip-path="url(#card)" fill="none" stroke-width="14">
+      <path d="M15 400C104 400 96 236 186 236S226 404 318 404 336 246 421 246" stroke="#2e3f57"/>
+      <path d="M15 377C104 377 96 213 186 213S226 381 318 381 336 223 421 223" stroke="#4f6f8f"/>
+      <path d="M15 354C104 354 96 190 186 190S226 358 318 358 336 200 421 200" stroke="#c2964b"/>
+      <path d="M15 331C104 331 96 167 186 167S226 335 318 335 336 177 421 177" stroke="#a8473a"/>
+    </g>
+    <g fill="#2b2530">
+      <rect x="38" y="142" width="18" height="268"/>
+      <rect x="375" y="142" width="18" height="268"/>
+    </g>
+    <g fill="#ede7d9">
+      <rect x="43" y="150" width="8" height="11" rx="1.5"/><rect x="43" y="172" width="8" height="11" rx="1.5"/>
+      <rect x="43" y="194" width="8" height="11" rx="1.5"/><rect x="43" y="216" width="8" height="11" rx="1.5"/>
+      <rect x="43" y="238" width="8" height="11" rx="1.5"/><rect x="43" y="260" width="8" height="11" rx="1.5"/>
+      <rect x="43" y="282" width="8" height="11" rx="1.5"/><rect x="43" y="304" width="8" height="11" rx="1.5"/>
+      <rect x="43" y="326" width="8" height="11" rx="1.5"/><rect x="43" y="348" width="8" height="11" rx="1.5"/>
+      <rect x="43" y="370" width="8" height="11" rx="1.5"/><rect x="43" y="392" width="8" height="11" rx="1.5"/>
+      <rect x="380" y="150" width="8" height="11" rx="1.5"/><rect x="380" y="172" width="8" height="11" rx="1.5"/>
+      <rect x="380" y="194" width="8" height="11" rx="1.5"/><rect x="380" y="216" width="8" height="11" rx="1.5"/>
+      <rect x="380" y="238" width="8" height="11" rx="1.5"/><rect x="380" y="260" width="8" height="11" rx="1.5"/>
+      <rect x="380" y="282" width="8" height="11" rx="1.5"/><rect x="380" y="304" width="8" height="11" rx="1.5"/>
+      <rect x="380" y="326" width="8" height="11" rx="1.5"/><rect x="380" y="348" width="8" height="11" rx="1.5"/>
+      <rect x="380" y="370" width="8" height="11" rx="1.5"/><rect x="380" y="392" width="8" height="11" rx="1.5"/>
+    </g>
+    <rect x="38" y="86" width="355" height="56" fill="#ede7d9"/>
+    <text x="59" y="111" fill="#2b2530" font-family="Arial,sans-serif" font-size="9" letter-spacing="2">ZHENGLE WANG / SCREENING ROOM</text>
+    <text x="59" y="130" fill="#2b2530" font-family="Georgia,serif" font-size="15">Twenty-four frames a second.</text>
+    <text x="59" y="439" fill="#2b2530" font-family="Arial,sans-serif" font-size="8" letter-spacing="1.4">FILMS I RETURN TO / 1974–2021</text>
+    <path d="M59 421h54m181 0h77" stroke="#2b2530" stroke-width=".7"/>
+    <rect x="38" y="86" width="355" height="376" rx="2" fill="none" stroke="#988f7d" stroke-width=".7"/>
+  </g>
+</svg>
