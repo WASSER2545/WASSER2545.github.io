@@ -1,4 +1,4 @@
 
           <div class="publications selected-publications">
-            {% bibliography -f {{ site.scholar.bibliography }} -q @*[selected=true]* %}
+            {% include publication_list.html selected=true %}
           </div>

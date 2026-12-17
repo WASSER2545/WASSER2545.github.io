@@ -60,9 +60,9 @@
 
         <div class="pub-meta">
         {%- if entry.abbr -%}
-          <span class="pub-venue-tag">{{entry.abbr}}, {{entry.year}}</span>
+          <span class="pub-venue-tag">{{entry.abbr}} {{entry.year}}</span>
         {%- else -%}
-          <span class="pub-venue-tag">Preprint, {{entry.year}}</span>
+          <span class="pub-venue-tag">Preprint {{entry.year}}</span>
         {%- endif -%}
           <div class="pub-links">
         {%- if entry.pdf or entry.code or entry.slides or entry.poster or entry.blog or entry.website or entry.abstract or entry.bibtex_show or entry.arxiv -%}

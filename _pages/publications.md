@@ -2,7 +2,6 @@
 layout: page
 permalink: /publications/
 title: Publications
-years: [2027, 2026, 2025, 2024, 2023]
 nav: true
 nav_order: 1
 ---
@@ -41,8 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-{%- for y in page.years %}
-  {% bibliography -f {{ site.scholar.bibliography }} -q @*[year={{y}}]* %}
-{% endfor %}
+{% include publication_list.html %}
 
 </div>

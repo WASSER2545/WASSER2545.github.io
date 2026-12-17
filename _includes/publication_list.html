@@ -1,0 +1,14 @@
+{%- assign selection = '' -%}
+{%- if include.selected -%}
+  {%- assign selection = 'selected=true && ' -%}
+{%- endif -%}
+{%- for year in site.scholar.listing_years -%}
+  {%- capture publication_query -%}
+    @*[{{ selection }}submission_year={{ year }} || {{ selection }}submission_year!~. && year={{ year }}]
+  {%- endcapture -%}
+  {%- capture publication_count -%}{% bibliography_count -q {{ publication_query }} %}{%- endcapture -%}
+  {%- unless publication_count == '0' %}
+    <h2 class="bibliography">{{ year }}</h2>
+    {% bibliography -g none -q {{ publication_query }} %}
+  {%- endunless -%}
+{%- endfor -%}

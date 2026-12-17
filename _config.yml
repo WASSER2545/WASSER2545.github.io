@@ -318,13 +318,14 @@ scholar:
   query: "@*"
   group_by: year
   group_order: descending
+  listing_years: [2026, 2025, 2024, 2023]
 
 badges: # Display different badges for your publications
   altmetric_badge: false # Altmetric badge (https://www.altmetric.com/products/altmetric-badges/)
   dimensions_badge: false # Dimensions badge (https://badge.dimensions.ai/)
 
 # Filter out certain bibtex entry keywords used internally from the bib output
-filtered_bibtex_keywords: [abbr, abstract, arxiv, bibtex_show, html, pdf, selected, supp, blog, code, poster, slides, website, preview, altmetric]
+filtered_bibtex_keywords: [abbr, abstract, arxiv, bibtex_show, html, pdf, selected, supp, blog, code, poster, slides, website, preview, altmetric, submission_year]
 
 # Maximum number of authors to be shown for each publication (more authors are visible on click)
 # max_author_limit:  # commented out to always show all authors
